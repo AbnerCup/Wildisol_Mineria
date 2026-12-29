@@ -1,0 +1,6 @@
+/vistas/
+/mina.png
+/resuources/*.docx
+.env
+Thumbs.db
+.DS_Store

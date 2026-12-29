@@ -218,7 +218,7 @@ footer a:hover { color: var(--lime); }
   .bloque { padding-block: 60px; }
 }
 
-:root { --logo: url("assets/images/logo-oscuro.jpeg"); }
+:root { --logo: url("assets/images/wildisol.png"); }
 :root[data-theme="light"] {
   color-scheme: light;
   --background: #fff;
@@ -228,7 +228,7 @@ footer a:hover { color: var(--lime); }
   --line: #cad7ca;
   --lime: #366b12;
   --ink: white;
-  --logo: url("assets/images/logo-claro.jpeg");
+
 }
 [data-theme="light"] .sector:nth-of-type(odd) { background: #f7f9f5; }
 [data-theme="light"] .sectores a:hover,
@@ -236,8 +236,8 @@ footer a:hover { color: var(--lime); }
 [data-theme="light"] .cta:hover { background: #27500b; border-color: #27500b; }
 .hero { color: white; --lime: #d6f74b; --ink: #101510; }
 [data-theme="light"] .hero .cta:hover { background: #ecffa0; border-color: #ecffa0; }
-.simbolo { width: 102px; aspect-ratio: 1.28; background: var(--logo) 49% 27% / 171% auto no-repeat; filter: url(#sin-negro); }
-[data-theme="light"] .simbolo { filter: url(#sin-blanco); }
+.simbolo { width: 102px; aspect-ratio: 1.28; background: var(--logo) 50% 5% / 127% auto no-repeat; }
+[data-theme="dark"] :is(.simbolo, .logo-completo) { filter: url(#logo-nocturno); }
 @media(max-width: 1250px) {
   header { gap: 12px; }
   nav { gap: 14px; }
@@ -251,7 +251,7 @@ footer a:hover { color: var(--lime); }
 #servicios h2 { font-size: clamp(36px,4.7vw,78px); margin-bottom: 25px; }
 #servicios .texto { margin: 0 0 24px; }
 .reflexion { margin: 0; padding: 50px var(--pad); display: flex; gap: 6vw; align-items: center; justify-content: center; background: var(--surface); }
-.logo-completo { width: clamp(155px,17vw,270px); aspect-ratio: 1.12; flex-shrink: 0; background: var(--logo) center / cover; border-radius: 10px; }
+.logo-completo { width: clamp(155px,17vw,270px); aspect-ratio: 1.12; flex-shrink: 0; background: var(--logo) center / contain no-repeat; border-radius: 10px; }
 blockquote { margin: 0; font: italic clamp(22px,2.3vw,40px)/1.36 Georgia,serif; max-width: 40ch; text-wrap: balance; }
 .reflexion p { margin: 16px 0 0; color: var(--lime); font-size: 15px; }
 @media(max-width: 800px) {
@@ -267,3 +267,8 @@ blockquote { margin: 0; font: italic clamp(22px,2.3vw,40px)/1.36 Georgia,serif; 
 @media(max-width: 359px) {
   .marca { font-size: 0; }
 }
+
+#contacto address { font-style: normal; display: grid; gap: 20px; color: var(--muted); }
+#contacto address :is(a,strong) { display: block; font-size: clamp(18px,1.6vw,26px); font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+#contacto address a { width: fit-content; color: var(--lime); }
+#contacto address a:hover { text-decoration: underline; }

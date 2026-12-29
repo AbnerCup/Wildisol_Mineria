@@ -307,6 +307,6 @@ document.querySelectorAll('[data-sector]').forEach(link => {
 form.addEventListener('submit', event => {
   event.preventDefault();
   const { nombre, sector, mensaje } = Object.fromEntries(new FormData(form));
-  location.href = 'mailto:?subject=' + encodeURIComponent('Consulta sobre ' + sector)
+  location.href = document.querySelector('#correo').href + '?subject=' + encodeURIComponent('Consulta sobre ' + sector)
     + '&body=' + encodeURIComponent(nombre + '\n' + sector + '\n' + mensaje);
 });

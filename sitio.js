@@ -1,35 +1,312 @@
-const menu=document.querySelector('#menu'), nav=document.querySelector('nav'), form=document.querySelector('form');
-function toggle(open){
- nav.classList.toggle('visible',open);
- menu.setAttribute('aria-expanded',open);
- menu.textContent=open?'×':'☰';
+const themeButton = document.querySelector('#tema');
+const systemLight = matchMedia('(prefers-color-scheme: light)');
+function renderTheme() {
+  const current = preferredTheme || (systemLight.matches ? 'light' : 'dark');
+  document.documentElement.dataset.theme = current;
+  const label = current === 'dark' ? 'Activar tema claro' : 'Activar tema oscuro';
+  themeButton.title = label;
+  themeButton.setAttribute('aria-label', label);
+  document.querySelector('meta[name="theme-color"]').content = current === 'dark' ? '#0a100e' : '#ffffff';
 }
-menu.onclick=()=>toggle(!nav.classList.contains('visible'));
-document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)});
-document.onkeydown=e=>{if(e.key==='Escape'&&nav.classList.contains('visible')){toggle(false);menu.focus()}};
+themeButton.addEventListener('click', () => {
+  preferredTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('wildisol-theme', preferredTheme); } catch {}
+  renderTheme();
+});
+systemLight.addEventListener('change', renderTheme);
+renderTheme();
 
-document.querySelectorAll('.galeria').forEach(gallery=>{
- const images=gallery.querySelectorAll('img');
- let index=0;
- function change(step){
-  images[index].hidden=true;
-  index=(index+step+images.length)%images.length;
-  images[index].hidden=false;
-  gallery.querySelector('span').textContent='0'+(index+1)+' / 0'+images.length;
- }
- gallery.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>change(i?1:-1));
- let start;
- gallery.ontouchstart=e=>start=e.touches[0].clientX;
- gallery.ontouchend=e=>{
-  const dx=e.changedTouches[0].clientX-start;
-  if(Math.abs(dx)>60)change(dx<0?1:-1);
- };
+const menu = document.querySelector('#menu');
+const nav = document.querySelector('#links');
+const header = document.querySelector('header');
+const form = document.querySelector('form');
+const navLinks = [...nav.querySelectorAll('a'), header.querySelector('.cta')];
+const sections = [...document.querySelectorAll('main section[id]')];
+
+function toggleMenu(open) {
+  nav.classList.toggle('visible', open);
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  menu.textContent = open ? '×' : '☰';
+}
+
+menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('visible')));
+navLinks.forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+document.addEventListener('click', event => {
+  if (!header.contains(event.target)) toggleMenu(false);
 });
-document.querySelectorAll('[data-sector]').forEach(link=>{
- link.onclick=()=>form.elements.sector.value=link.dataset.sector;
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('visible')) {
+    toggleMenu(false);
+    menu.focus();
+  }
 });
-form.onsubmit=e=>{
- e.preventDefault();
- const {nombre,sector,mensaje}=Object.fromEntries(new FormData(form));
- location.href='mailto:?subject='+encodeURIComponent('Consulta sobre '+sector)+'&body='+encodeURIComponent(nombre+'\n'+sector+'\n'+mensaje);
-};
+window.matchMedia('(max-width: 1140px)').addEventListener('change', () => toggleMenu(false));
+
+function updateNavigation() {
+  header.classList.toggle('scrolled', window.scrollY > 30);
+  const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollRange > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollRange)) : 0;
+  header.style.setProperty('--reading-progress', String(progress));
+  const marker = header.getBoundingClientRect().bottom + 60;
+  let active = sections[0];
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top <= marker) active = section;
+  }
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
+    active = sections[sections.length - 1];
+  }
+  for (const link of navLinks) {
+    if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+
+let scrollPending = false;
+function scheduleNavigation() {
+  if (scrollPending) return;
+  scrollPending = true;
+  requestAnimationFrame(() => {
+    updateNavigation();
+    scrollPending = false;
+  });
+}
+window.addEventListener('scroll', scheduleNavigation, { passive: true });
+window.addEventListener('resize', scheduleNavigation);
+updateNavigation();
+
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+if ('IntersectionObserver' in window) {
+  const revealTargets = document.querySelectorAll(
+    '.intro, .sectores, .sector-cabecera > div, .sector-cabecera > p, .galeria, .sector-temas, #contacto > div, #contacto form'
+  );
+  const revealObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const element = entry.target;
+      if (entry.isIntersecting) {
+        element.classList.add('in-view');
+      } else {
+        // Reset only once the element has left the viewport. The next entry
+        // begins from the edge it exited, whether scrolling up or down.
+        const exitedAbove = entry.boundingClientRect.bottom <= (entry.rootBounds?.top ?? 0);
+        element.classList.toggle('from-above', exitedAbove);
+        element.classList.remove('in-view');
+      }
+    }
+  }, { threshold: 0 });
+
+  function configureReveals() {
+    revealObserver.disconnect();
+    for (const element of revealTargets) {
+      element.classList.remove('reveal', 'in-view', 'from-above');
+      if (motion.matches) continue;
+      const rect = element.getBoundingClientRect();
+      element.classList.add('reveal');
+      element.classList.toggle('from-above', rect.bottom <= 0);
+      element.classList.toggle('in-view', rect.bottom > 0 && rect.top < window.innerHeight);
+      revealObserver.observe(element);
+    }
+  }
+
+  configureReveals();
+  motion.addEventListener('change', configureReveals);
+}
+
+document.querySelectorAll('.galeria').forEach(gallery => {
+  const images = [...gallery.querySelectorAll('img')];
+  const counter = gallery.querySelector('.contador');
+  const caption = gallery.querySelector('.leyenda');
+  const frame = gallery.querySelector('.marco');
+  const rotation = gallery.querySelector('.rotacion');
+  const [, previous, next] = gallery.querySelectorAll('button');
+  const interval = 7000;
+  let index = 0;
+  let requestedIndex = 0;
+  let requestId = 0;
+  let timer = null;
+  let animation = null;
+  let visible = false;
+  let hovering = false;
+  let loading = false;
+  let autoEnabled = !motion.matches;
+  let rotationIntent = null;
+
+  function updateCaption() {
+    caption.textContent = images[index].alt;
+    counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(images.length).padStart(2, '0')}`;
+    gallery.style.setProperty('--slide-progress', String((index + 1) / images.length));
+  }
+
+  function canRotate() {
+    return autoEnabled && visible && !hovering && !document.hidden;
+  }
+
+  function scheduleRotation() {
+    clearTimeout(timer);
+    timer = null;
+    if (canRotate() && !loading) {
+      timer = setTimeout(() => change(1, true), interval);
+    }
+  }
+
+  function setAuto(enabled) {
+    autoEnabled = enabled;
+    rotation.setAttribute('aria-label', enabled ? 'Pausar galer\u00eda autom\u00e1tica' : 'Reproducir galer\u00eda autom\u00e1ticamente');
+    rotation.querySelector('span').textContent = enabled ? '\u2161' : '\u25b6';
+    counter.setAttribute('aria-live', enabled ? 'off' : 'polite');
+    scheduleRotation();
+  }
+
+  function clearTransition() {
+    const previousAnimation = animation;
+    animation = null;
+    if (previousAnimation) previousAnimation.cancel();
+    images.forEach((image, position) => {
+      image.hidden = position !== index;
+      image.style.zIndex = '';
+      image.removeAttribute('aria-hidden');
+    });
+  }
+
+  function showImage(target) {
+    if (target === index) return;
+    clearTransition();
+    const outgoing = images[index];
+    const incoming = images[target];
+    index = target;
+    incoming.hidden = false;
+    if (motion.matches || typeof incoming.animate !== 'function') {
+      outgoing.hidden = true;
+      return;
+    }
+    outgoing.setAttribute('aria-hidden', 'true');
+    outgoing.style.zIndex = '0';
+    incoming.style.zIndex = '1';
+    const transition = incoming.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: 1150,
+      easing: 'cubic-bezier(.25,.46,.45,.94)',
+      fill: 'both'
+    });
+    animation = transition;
+    transition.finished.then(() => {
+      if (animation === transition) clearTransition();
+    }, () => {});
+  }
+
+  async function change(step, automatic = false) {
+    if (automatic && !canRotate()) return;
+    if (!automatic) setAuto(false);
+    clearTimeout(timer);
+    requestedIndex = (requestedIndex + step + images.length) % images.length;
+    const id = ++requestId;
+    const target = requestedIndex;
+    const image = images[target];
+    loading = true;
+    image.loading = 'eager';
+    frame.setAttribute('aria-busy', 'true');
+    try {
+      await image.decode();
+      if (id !== requestId) return;
+      if (!automatic || canRotate()) {
+        showImage(target);
+        updateCaption();
+      } else {
+        requestedIndex = index;
+      }
+    } catch (error) {
+      if (id !== requestId) return;
+      requestedIndex = index;
+      if (!automatic) caption.textContent = 'No se pudo cargar la imagen. Intenta de nuevo.';
+    } finally {
+      if (id === requestId) {
+        loading = false;
+        frame.removeAttribute('aria-busy');
+        scheduleRotation();
+      }
+    }
+  }
+
+  rotation.hidden = false;
+  updateCaption();
+  setAuto(autoEnabled);
+  rotation.addEventListener('pointerdown', () => { rotationIntent = !autoEnabled; });
+  rotation.addEventListener('pointercancel', () => { rotationIntent = null; });
+  rotation.addEventListener('click', event => {
+    const enabled = event.detail > 0 && rotationIntent !== null ? rotationIntent : !autoEnabled;
+    rotationIntent = null;
+    setAuto(enabled);
+  });
+  gallery.addEventListener('focusin', () => setAuto(false));
+  gallery.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') {
+      hovering = true;
+      scheduleRotation();
+    }
+  });
+  gallery.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse') {
+      hovering = false;
+      scheduleRotation();
+    }
+  });
+  document.addEventListener('visibilitychange', scheduleRotation);
+  motion.addEventListener('change', event => {
+    if (event.matches) {
+      setAuto(false);
+      clearTransition();
+    }
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting && entries[0].intersectionRatio >= 0.25;
+      scheduleRotation();
+    }, { threshold: 0.25 });
+    observer.observe(gallery);
+  } else {
+    const checkVisibility = () => {
+      const rect = gallery.getBoundingClientRect();
+      const nowVisible = rect.bottom > 0 && rect.top < window.innerHeight;
+      if (visible !== nowVisible) {
+        visible = nowVisible;
+        scheduleRotation();
+      }
+    };
+    window.addEventListener('scroll', checkVisibility, { passive: true });
+    window.addEventListener('resize', checkVisibility);
+    checkVisibility();
+  }
+
+  previous.addEventListener('click', () => change(-1));
+  next.addEventListener('click', () => change(1));
+  gallery.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      change(event.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
+
+  let start = null;
+  gallery.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  gallery.addEventListener('touchcancel', () => { start = null; }, { passive: true });
+  gallery.addEventListener('touchend', event => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) change(dx < 0 ? 1 : -1);
+  }, { passive: true });
+});
+
+document.querySelectorAll('[data-sector]').forEach(link => {
+  link.addEventListener('click', () => { form.elements.sector.value = link.dataset.sector; });
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const { nombre, sector, mensaje } = Object.fromEntries(new FormData(form));
+  location.href = 'mailto:?subject=' + encodeURIComponent('Consulta sobre ' + sector)
+    + '&body=' + encodeURIComponent(nombre + '\n' + sector + '\n' + mensaje);
+});

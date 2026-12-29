@@ -1,89 +1,175 @@
 <!doctype html>
 <html lang="es-BO">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wildisol | Construcción, ingeniería, minería y combustibles en Bolivia</title>
+<title>Minería y sectores industriales en Bolivia | Wildisol</title>
+<meta name="description" content="Conoce la minería, el desarrollo de la construcción, la ingeniería civil y los combustibles en Bolivia. Explora cifras, tendencias e información por sector.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_BO">
+<meta property="og:site_name" content="Wildisol">
+<meta property="og:title" content="Minería y sectores industriales en Bolivia | Wildisol">
+<meta property="og:description" content="Conoce la minería, el desarrollo de la construcción, la ingeniería civil y los combustibles en Bolivia. Explora cifras, tendencias e información por sector.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Minería y sectores industriales en Bolivia | Wildisol">
+<meta name="twitter:description" content="Conoce la minería, el desarrollo de la construcción, la ingeniería civil y los combustibles en Bolivia. Explora cifras, tendencias e información por sector.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0a100e">
+<script>
+  let preferredTheme;
+  try { preferredTheme = localStorage.getItem('wildisol-theme'); } catch {}
+  if (!['light','dark'].includes(preferredTheme)) preferredTheme = null;
+  document.documentElement.dataset.theme = preferredTheme ||
+    (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+</script>
+<link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
 <link rel="stylesheet" href="estilo.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Minería y sectores industriales en Bolivia | Wildisol",
+  "description": "Conoce la minería, el desarrollo de la construcción, la ingeniería civil y los combustibles en Bolivia. Explora cifras, tendencias e información por sector.",
+  "inLanguage": "es-BO",
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Minería en Bolivia"
+    },
+    {
+      "@type": "Thing",
+      "name": "Construcción en Bolivia"
+    },
+    {
+      "@type": "Thing",
+      "name": "Ingeniería civil en Bolivia"
+    },
+    {
+      "@type": "Thing",
+      "name": "Combustibles en Bolivia"
+    }
+  ]
+}
+</script>
+</head>
 <body>
-<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<a class="salto" href="#contenido">Ir al contenido</a>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="sin-negro" color-interpolation-filters="sRGB">
+    <feColorMatrix values="1.45 0 0 0 0  0 1.45 0 0 0  0 0 1.45 0 0  0 5 0 0 -1.03"/>
+  </filter>
+  <filter id="sin-blanco" color-interpolation-filters="sRGB">
+    <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 -2.5 2.32 0"/>
+  </filter>
+</defs>
 <symbol id="flecha" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
 </svg>
-<main>
-<section id="inicio">
-<img class="fondo" src="mina.webp" fetchpriority="high" alt="">
 <header>
-<a href="#inicio" class="marca"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M0 5h12l10 23L33 5h12L27 41H16zm32 36L50 5h10L43 41Z"/></svg>WILDISOL</a>
-<nav id="links"><a href="#inicio">Inicio</a><a href="#construccion">Construcción</a><a href="#ingenieria">Ingeniería civil</a><a href="#mineria">Minería</a><a href="#combustibles">Combustibles</a></nav>
+<a href="#inicio" class="marca" aria-label="Wildisol S.R.L. · Inicio"><span class="simbolo"></span>WILDISOL</a>
+<nav id="links" aria-label="Navegación principal"><a href="#inicio" aria-current="location">Inicio</a><a href="#servicios">Servicios</a><a href="#construccion">Construcción</a><a href="#ingenieria">Ingeniería civil</a><a href="#mineria">Minería</a><a href="#combustibles">Combustibles</a></nav>
 <a class="cta" href="#contacto">Contacto <svg aria-hidden="true"><use href="#flecha"/></svg></a>
-<button id="menu" aria-label="Menú" aria-expanded="false" aria-controls="links">☰</button>
+<button id="tema" type="button" aria-label="Cambiar tema">
+<svg viewBox="0 0 24 24" aria-hidden="true"><g class="sol"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g><path class="luna" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>
+</button>
+<button id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="links">☰</button>
+<div class="scroll-progress" aria-hidden="true"></div>
 </header>
+<main id="contenido">
+<section id="inicio">
+<div class="hero">
+<img class="fondo" src="assets/images/mina.webp" fetchpriority="high" alt="" width="1672" height="941" decoding="async" srcset="assets/images/mina-800.webp 800w, assets/images/mina.webp 1672w" sizes="100vw">
+
 <div class="intro">
-<div class="tag">Panorama industrial de Bolivia</div>
-<h1>Industrias que<br><em>mueven Bolivia.</em></h1>
-<p>De las minas del altiplano a las carreteras del país, descubre cómo se conectan la construcción, la ingeniería civil, la minería y los combustibles.</p>
-<div class="acciones"><a class="cta" href="#construccion">Explorar sectores <svg aria-hidden="true"><use href="#flecha"/></svg></a></div>
+<div class="tag">Wildisol S.R.L. · Bolivia</div>
+<h1><span>Industrias que</span> <span><em>mueven Bolivia.</em></span></h1>
+<p>Acompañamos proyectos mineros desde la prospección hasta la comercialización, con servicios de ingeniería, transporte y alquiler de maquinaria.</p>
+<div class="acciones"><a class="cta" href="#servicios">Nuestros servicios <svg aria-hidden="true"><use href="#flecha"/></svg></a></div>
 </div>
-<div class="sectores"><a href="#construccion"><em>01</em>Construcción<svg aria-hidden="true"><use href="#flecha"/></svg></a><a href="#ingenieria"><em>02</em>Ingeniería civil<svg aria-hidden="true"><use href="#flecha"/></svg></a><a href="#mineria"><em>03</em>Minería<svg aria-hidden="true"><use href="#flecha"/></svg></a><a href="#combustibles"><em>04</em>Combustibles<svg aria-hidden="true"><use href="#flecha"/></svg></a></div>
+</div>
+<div class="sectores" aria-label="Explorar sectores"><a href="#construccion"><em>01</em>Construcción<svg aria-hidden="true"><use href="#flecha"/></svg></a><a href="#ingenieria"><em>02</em>Ingeniería civil<svg aria-hidden="true"><use href="#flecha"/></svg></a><a href="#mineria"><em>03</em>Minería<svg aria-hidden="true"><use href="#flecha"/></svg></a><a href="#combustibles"><em>04</em>Combustibles<svg aria-hidden="true"><use href="#flecha"/></svg></a></div>
 </section>
-<section id="construccion" class="bloque sector">
-<div class="galeria" role="group" aria-label="Imágenes de Construcción">
-<img src="resuources/image2.jpeg" alt="Montaje de estructuras al atardecer" loading="lazy" >
-<img src="resuources/fondo%20ingenieria%20civil%202.avif" alt="Equipo de obra revisando planos" loading="lazy" hidden>
-<div class="controles"><span aria-live="polite">01 / 02</span><button aria-label="Imagen anterior">←</button><button aria-label="Imagen siguiente">→</button></div>
+<section id="servicios" class="bloque" aria-labelledby="titulo-servicios">
+<div><div class="tag">Wildisol S.R.L.</div><h2 id="titulo-servicios">Servicios mineros<br><em>y metalúrgicos</em></h2>
+<p>Atendemos proyectos en Bolivia y en el exterior. Selecciona un servicio para conocer su alcance.</p></div>
+<div class="sector-temas">
+<details name="servicio"><summary>Prospección y exploración</summary><p>Realizamos cateo, prospección terrestre y aérea, sondajes, mediciones y peritajes. Elaboramos informes a partir de análisis, pruebas y ensayos.</p><a class="texto" href="#contacto" data-sector="Prospección y exploración">Consultar este servicio ↗</a></details>
+<details name="servicio"><summary>Explotación y metalurgia</summary><p>Ejecutamos y asesoramos proyectos de explotación y plantas de beneficio. Trabajamos en el chancado, la concentración, la fundición y la refinación de minerales y metales.</p><a class="texto" href="#contacto" data-sector="Explotación y metalurgia">Consultar este servicio ↗</a></details>
+<details name="servicio"><summary>Comercialización y corretaje</summary><p>Comercializamos minerales y metales, intermediamos en operaciones mineras y coordinamos servicios externos de laboratorio y análisis.</p><a class="texto" href="#contacto" data-sector="Comercialización y corretaje">Consultar este servicio ↗</a></details>
+<details name="servicio"><summary>Obras civiles y transporte</summary><p>Construimos y adecuamos campamentos mineros, ejecutamos movimientos de tierra y obras civiles, y transportamos minerales.</p><a class="texto" href="#contacto" data-sector="Obras civiles y transporte">Consultar este servicio ↗</a></details>
+<details name="servicio"><summary>Gestión ambiental</summary><p>Coordinamos evaluaciones ambientales y trabajos de limpieza, descontaminación y disposición final de residuos en zonas con pasivos mineros.</p><a class="texto" href="#contacto" data-sector="Gestión ambiental">Consultar este servicio ↗</a></details>
+<details name="servicio"><summary>Asesoría y trámites mineros</summary><p>Asesoramos en gestión económica, financiera, contable, legal y ambiental. Analizamos y tramitamos asuntos de propiedad minera.</p><a class="texto" href="#contacto" data-sector="Asesoría y trámites mineros">Consultar este servicio ↗</a></details>
+<details name="servicio"><summary>Maquinaria, equipos e insumos</summary><p>Vendemos, importamos y distribuimos maquinaria pesada, tecnología minera, repuestos, herramientas y materiales especializados. Alquilamos equipos con o sin operador.</p><a class="texto" href="#contacto" data-sector="Maquinaria, equipos e insumos">Consultar este servicio ↗</a></details>
 </div>
-<div><div class="tag">Sector 01 / 04</div><h2>Fortalezas de la construcción</h2>
-<p>La producción nacional de cemento y agregados abastece a las obras bolivianas. El sector también genera empleo en el transporte, la metalmecánica y la cerámica.</p>
-<details name="construccion"><summary>Materiales y empleo</summary><p>La nota sectorial cita una capacidad de producción de cemento superior a 2,6 millones de toneladas y más de 350.000 empleos urbanos directos en la construcción. En Oruro, la fabricación municipal de adoquines y losetas amplía la oferta de prefabricados.</p></details>
+</section>
+<section id="construccion" class="bloque sector" aria-labelledby="titulo-construccion">
+<div class="sector-cabecera"><div><div class="tag">Sector 01 / 04</div><h2 id="titulo-construccion">Fortalezas de la construcción</h2></div>
+<p>La producción nacional de cemento y agregados abastece a las obras bolivianas. El sector también genera empleo en el transporte, la metalmecánica y la cerámica.</p></div>
+<div class="galeria" role="group" aria-roledescription="carrusel" aria-label="Imágenes de Construcción">
+<div class="marco">
+<img src="assets/images/construction.webp" alt="Montaje de estructuras al atardecer" loading="lazy" decoding="async" width="1535" height="1024" srcset="assets/images/construction-800.webp 800w, assets/images/construction.webp 1535w" sizes="(max-width: 650px) calc(100vw - 36px), (max-width: 1000px) 90vw, (min-width: 1800px) 900px, 51vw">
+<img src="assets/images/construction-plans.webp" alt="Equipo de obra revisando planos" loading="lazy" hidden decoding="async" width="1920" height="1280" srcset="assets/images/construction-plans-800.webp 800w, assets/images/construction-plans.webp 1920w" sizes="(max-width: 650px) calc(100vw - 36px), (max-width: 1000px) 90vw, (min-width: 1800px) 900px, 51vw">
+</div>
+<div class="controles"><button type="button" class="rotacion" aria-label="Reproducir galería automáticamente" hidden><span aria-hidden="true">?</span></button><span class="leyenda">Montaje de estructuras al atardecer</span><span class="contador" aria-live="polite">01 / 02</span><button type="button" aria-label="Imagen anterior">←</button><button type="button" aria-label="Imagen siguiente">→</button></div>
+</div>
+<div class="sector-temas"><details name="construccion"><summary>Materiales y empleo</summary><p>La nota sectorial cita una capacidad de producción de cemento superior a 2,6 millones de toneladas y más de 350.000 empleos urbanos directos en la construcción. En Oruro, la fabricación municipal de adoquines y losetas amplía la oferta de prefabricados.</p></details>
 <details name="construccion"><summary>Arquitectura e innovación</summary><p>La Green Tower de La Paz supera los 160 metros de altura. La impresión 3D y la arquitectura neoandina muestran otras formas de construir y diseñar en el país.</p></details>
 <details name="construccion"><summary>Instituciones del sector</summary><p>Las cámaras departamentales, como CADECOCRUZ, y la Empresa Estratégica Boliviana de Construcción participan en el desarrollo de infraestructura urbana y vial. El costo de los materiales sigue siendo un desafío para las obras.</p></details>
 
 <a class="texto" href="#contacto" data-sector="Construcción">Consultar sobre construcción ↗</a></div>
 </section>
-<section id="ingenieria" class="bloque sector">
-<div class="galeria" role="group" aria-label="Imágenes de Ingeniería civil">
-<img src="resuources/fondo%20ingenieria%20civil%201.avif" alt="Supervisión de una carretera" loading="lazy" >
-<img src="resuources/image3.jpeg" alt="Planos y herramientas de ingeniería" loading="lazy" hidden>
-<img src="resuources/Image4.jpeg" alt="Pavimentación de una vía" loading="lazy" hidden>
-<div class="controles"><span aria-live="polite">01 / 03</span><button aria-label="Imagen anterior">←</button><button aria-label="Imagen siguiente">→</button></div>
+<section id="ingenieria" class="bloque sector" aria-labelledby="titulo-ingenieria">
+<div class="sector-cabecera"><div><div class="tag">Sector 02 / 04</div><h2 id="titulo-ingenieria">Ingeniería civil</h2></div>
+<p>Las carreteras conectan centros productivos y ciudades. Dentro de ellas, la ingeniería civil sostiene desde las redes de agua hasta los edificios de gran altura.</p></div>
+<div class="galeria" role="group" aria-roledescription="carrusel" aria-label="Imágenes de Ingeniería civil">
+<div class="marco">
+<img src="assets/images/engineering-road.webp" alt="Supervisión de una carretera" loading="lazy" decoding="async" width="1536" height="1024" srcset="assets/images/engineering-road-800.webp 800w, assets/images/engineering-road.webp 1536w" sizes="(max-width: 650px) calc(100vw - 36px), (max-width: 1000px) 90vw, (min-width: 1800px) 900px, 51vw">
+<img src="assets/images/engineering-blueprints.webp" alt="Planos y herramientas de ingeniería" loading="lazy" hidden decoding="async" width="1581" height="995" srcset="assets/images/engineering-blueprints-800.webp 800w, assets/images/engineering-blueprints.webp 1581w" sizes="(max-width: 650px) calc(100vw - 36px), (max-width: 1000px) 90vw, (min-width: 1800px) 900px, 51vw">
+<img src="assets/images/engineering-paving.webp" alt="Pavimentación de una vía" loading="lazy" hidden decoding="async" width="1536" height="1024" srcset="assets/images/engineering-paving-800.webp 800w, assets/images/engineering-paving.webp 1536w" sizes="(max-width: 650px) calc(100vw - 36px), (max-width: 1000px) 90vw, (min-width: 1800px) 900px, 51vw">
 </div>
-<div><div class="tag">Sector 02 / 04</div><h2>Ingeniería civil</h2>
-<p>Las carreteras conectan centros productivos y ciudades. Dentro de ellas, la ingeniería civil sostiene desde las redes de agua hasta los edificios de gran altura.</p>
-<details name="ingenieria"><summary>Transporte y carreteras</summary><p>La Administradora Boliviana de Carreteras y las gobernaciones intervienen en la red vial según sus competencias. Los proyectos de transporte abarcan también puentes, túneles y aeropuertos.</p></details>
+<div class="controles"><button type="button" class="rotacion" aria-label="Reproducir galería automáticamente" hidden><span aria-hidden="true">?</span></button><span class="leyenda">Supervisión de una carretera</span><span class="contador" aria-live="polite">01 / 03</span><button type="button" aria-label="Imagen anterior">←</button><button type="button" aria-label="Imagen siguiente">→</button></div>
+</div>
+<div class="sector-temas"><details name="ingenieria"><summary>Transporte y carreteras</summary><p>La Administradora Boliviana de Carreteras y las gobernaciones intervienen en la red vial según sus competencias. Los proyectos de transporte abarcan también puentes, túneles y aeropuertos.</p></details>
 <details name="ingenieria"><summary>Desarrollo urbano</summary><p>En Santa Cruz, La Paz y Cochabamba, los edificios en altura requieren cálculo estructural, planificación de costos y coordinación de especialidades mediante modelos digitales BIM.</p></details>
 <details name="ingenieria"><summary>Agua y saneamiento</summary><p>Presas, canales y sistemas de riego abastecen al campo. En las ciudades, las obras incluyen defensivos, redes de agua potable y alcantarillado.</p></details>
 <details name="ingenieria"><summary>Plantas y campamentos</summary><p>En Oruro y Potosí, la actividad minera requiere obras civiles para plantas de procesamiento, naves industriales y campamentos.</p></details>
 
 <a class="texto" href="#contacto" data-sector="Ingeniería civil">Consultar sobre ingeniería civil ↗</a></div>
 </section>
-<section id="mineria" class="bloque sector">
-<div class="galeria" role="group" aria-label="Imágenes de Minería">
-<img src="resuources/fondo%20mineria%201.jpg.jpeg" alt="Operación a cielo abierto" loading="lazy">
-<img src="resuources/fondo%20mineria%203.webp" alt="Transporte de mineral en vagoneta" loading="lazy" hidden>
-<img src="resuources/fondo%20mineria%202.jpg.jpeg" alt="Minero con lámpara en una galería" loading="lazy" hidden>
-<img src="resuources/image5.jpeg" alt="Galería de una mina subterránea" loading="lazy" hidden>
-<div class="controles"><span aria-live="polite">01 / 04</span><button aria-label="Imagen anterior">←</button><button aria-label="Imagen siguiente">→</button></div>
+<section id="mineria" class="bloque sector" aria-labelledby="titulo-mineria">
+<div class="sector-cabecera"><div><div class="tag">Sector 03 / 04</div><h2 id="titulo-mineria">Minería boliviana</h2></div>
+<p>En el altiplano destacan el estaño, el zinc, la plata y el plomo. El oro, el antimonio y el wólfram completan el panorama de los principales minerales del país.</p></div>
+<div class="galeria" role="group" aria-roledescription="carrusel" aria-label="Imágenes de Minería">
+<div class="marco">
+<img src="assets/images/mining-pit.webp" alt="Operación a cielo abierto" loading="lazy" decoding="async" width="1503" height="1046" srcset="assets/images/mining-pit-800.webp 800w, assets/images/mining-pit.webp 1503w" sizes="(max-width: 650px) calc(100vw - 36px), (max-width: 1000px) 90vw, (min-width: 1800px) 900px, 51vw">
+<img src="assets/images/mining-cart.webp" alt="Transporte de mineral en vagoneta" loading="lazy" hidden decoding="async" width="1536" height="1024" srcset="assets/images/mining-cart-800.webp 800w, assets/images/mining-cart.webp 1536w" sizes="(max-width: 650px) calc(100vw - 36px), (max-width: 1000px) 90vw, (min-width: 1800px) 900px, 51vw">
+<img src="assets/images/mining-worker.webp" alt="Minero con lámpara en una galería" loading="lazy" hidden decoding="async" width="1542" height="1020" srcset="assets/images/mining-worker-800.webp 800w, assets/images/mining-worker.webp 1542w" sizes="(max-width: 650px) calc(100vw - 36px), (max-width: 1000px) 90vw, (min-width: 1800px) 900px, 51vw">
+<img src="assets/images/mining-tunnel.webp" alt="Galería de una mina subterránea" loading="lazy" hidden decoding="async" width="1536" height="1024" srcset="assets/images/mining-tunnel-800.webp 800w, assets/images/mining-tunnel.webp 1536w" sizes="(max-width: 650px) calc(100vw - 36px), (max-width: 1000px) 90vw, (min-width: 1800px) 900px, 51vw">
 </div>
-<div><div class="tag">Sector 03 / 04</div><h2>Minería boliviana</h2>
-<p>En el altiplano destacan el estaño, el zinc, la plata y el plomo. El oro, el antimonio y el wólfram completan el panorama de los principales minerales del país.</p>
-<details name="mineria"><summary>Producción y regalías</summary><p>Según la nota sectorial, entre 2021 y 2025 Bolivia produjo 31.878.721 toneladas métricas de minerales por un valor superior a USD 31.215 millones. En 2025, las regalías sumaron USD 309,7 millones.</p></details>
+<div class="controles"><button type="button" class="rotacion" aria-label="Reproducir galería automáticamente" hidden><span aria-hidden="true">?</span></button><span class="leyenda">Operación a cielo abierto</span><span class="contador" aria-live="polite">01 / 04</span><button type="button" aria-label="Imagen anterior">←</button><button type="button" aria-label="Imagen siguiente">→</button></div>
+</div>
+<div class="sector-temas"><details name="mineria"><summary>Producción y regalías</summary><p>Según la nota sectorial, entre 2021 y 2025 Bolivia produjo 31.878.721 toneladas métricas de minerales por un valor superior a USD 31.215 millones. En 2025, las regalías sumaron USD 309,7 millones.</p></details>
 <details name="mineria"><summary>Quiénes producen</summary><p>En 2025 las cooperativas concentraron el 48,5 % del valor producido y el 35 % de las regalías. Las empresas privadas representaron el 45,2 % y el 58 %, respectivamente. El sector estatal registró el 6,3 % y el 7 %. Entre sus actores figuran COMIBOL, EMV y EPCORO.</p></details>
 <details name="mineria"><summary>Exploración y medio ambiente</summary><p>Los proyectos grandes pueden requerir entre 17 y 20 años de desarrollo. Además de invertir en exploración, el sector enfrenta el reto de rastrear el origen del oro, reducir el uso de mercurio y proteger el agua.</p></details>
 <details name="mineria"><summary>Agenda minera de 2026</summary><p>La nota de diciembre recoge el debate sobre el Código de Minería y Metalurgia y las mesas de diálogo de Capasirca y Pocoata. También señala el interés por ampliar la fundición y refinación en el altiplano.</p></details>
 <a class="fuente" href="https://www.ine.gob.bo/">Instituto Nacional de Estadística ↗</a>
 <a class="texto" href="#contacto" data-sector="Minería">Consultar sobre minería ↗</a></div>
 </section>
-<section id="combustibles" class="bloque sector">
-<div class="galeria" role="group" aria-label="Imágenes de Combustibles">
-<img src="resuources/fondo%20COMBUSTIBLE.jpg.jpeg" alt="Estación de servicio al atardecer" loading="lazy">
-<img src="resuources/fondo%20COMBUSTIBLE%201.jpg.jpeg" alt="Surtidor conectado al tanque" loading="lazy" hidden>
-<img src="resuources/fondo%20COMBUSTIBLE%203.jfif.jpeg" alt="Boquilla dispensadora de combustible" loading="lazy" hidden>
-<img src="resuources/fondo%20COMBUSTIBLE%204.jpg.jpeg" alt="Bombas de extracción de petróleo" loading="lazy" hidden>
-<img src="resuources/image1.jpeg" alt="Carga de combustible en un vehículo" loading="lazy" hidden>
-<div class="controles"><span aria-live="polite">01 / 05</span><button aria-label="Imagen anterior">←</button><button aria-label="Imagen siguiente">→</button></div>
+<section id="combustibles" class="bloque sector" aria-labelledby="titulo-combustibles">
+<div class="sector-cabecera"><div><div class="tag">Sector 04 / 04</div><h2 id="titulo-combustibles">Combustibles en Bolivia</h2></div>
+<p>El diésel, la gasolina especial y el gas licuado de petróleo tienen esquemas de precios diferentes. Estas son las referencias del informe de diciembre de 2026.</p></div>
+<div class="galeria" role="group" aria-roledescription="carrusel" aria-label="Imágenes de Combustibles">
+<div class="marco">
+<img src="assets/images/fuel-station.webp" alt="Estación de servicio al atardecer" loading="lazy" decoding="async" width="1774" height="887" srcset="assets/images/fuel-station-800.webp 800w, assets/images/fuel-station.webp 1774w" sizes="(max-width: 650px) calc(100vw - 36px), (max-width: 1000px) 90vw, (min-width: 1800px) 900px, 51vw">
+<img src="assets/images/fuel-car.webp" alt="Surtidor conectado al tanque" loading="lazy" hidden decoding="async" width="1536" height="1024" srcset="assets/images/fuel-car-800.webp 800w, assets/images/fuel-car.webp 1536w" sizes="(max-width: 650px) calc(100vw - 36px), (max-width: 1000px) 90vw, (min-width: 1800px) 900px, 51vw">
+<img src="assets/images/fuel-nozzle.webp" alt="Boquilla dispensadora de combustible" loading="lazy" hidden decoding="async" width="1538" height="1023" srcset="assets/images/fuel-nozzle-800.webp 800w, assets/images/fuel-nozzle.webp 1538w" sizes="(max-width: 650px) calc(100vw - 36px), (max-width: 1000px) 90vw, (min-width: 1800px) 900px, 51vw">
+<img src="assets/images/fuel-oilfield.webp" alt="Bombas de extracción de petróleo" loading="lazy" hidden decoding="async" width="1536" height="1024" srcset="assets/images/fuel-oilfield-800.webp 800w, assets/images/fuel-oilfield.webp 1536w" sizes="(max-width: 650px) calc(100vw - 36px), (max-width: 1000px) 90vw, (min-width: 1800px) 900px, 51vw">
+<img src="assets/images/fuel-refill.webp" alt="Carga de combustible en un vehículo" loading="lazy" hidden decoding="async" width="1704" height="923" srcset="assets/images/fuel-refill-800.webp 800w, assets/images/fuel-refill.webp 1704w" sizes="(max-width: 650px) calc(100vw - 36px), (max-width: 1000px) 90vw, (min-width: 1800px) 900px, 51vw">
 </div>
-<div><div class="tag">Sector 04 / 04</div><h2>Combustibles en Bolivia</h2>
-<p>El diésel, la gasolina especial y el gas licuado de petróleo tienen esquemas de precios diferentes. Estas son las referencias del informe de diciembre de 2026.</p>
-<details name="combustibles"><summary>Diésel oíl · Bs 17,18 por litro</summary><p>El informe registra un máximo provisional de Bs 20,57 el 24 de noviembre y cinco ajustes a la baja hasta el 24 de diciembre de 2026.</p></details>
+<div class="controles"><button type="button" class="rotacion" aria-label="Reproducir galería automáticamente" hidden><span aria-hidden="true">?</span></button><span class="leyenda">Estación de servicio al atardecer</span><span class="contador" aria-live="polite">01 / 05</span><button type="button" aria-label="Imagen anterior">←</button><button type="button" aria-label="Imagen siguiente">→</button></div>
+</div>
+<div class="sector-temas"><details name="combustibles"><summary>Diésel oíl · Bs 17,18 por litro</summary><p>El informe registra un máximo provisional de Bs 20,57 el 24 de noviembre y cinco ajustes a la baja hasta el 24 de diciembre de 2026.</p></details>
 <details name="combustibles"><summary>Gasolina especial · Bs 6,96 por litro</summary><p>El informe atribuye al Decreto Supremo 5652 el mantenimiento de este precio hasta el 12 de enero de 2027.</p></details>
 <details name="combustibles"><summary>GLP · Bs 22,50 por garrafa</summary><p>La referencia corresponde a una garrafa de diez kilogramos de gas licuado de petróleo.</p></details>
 <details name="combustibles"><summary>Cómo se ajusta el diésel</summary><p>La nota cita los decretos supremos 5716 y 5792. El cálculo considera la cotización internacional y los costos de importación, transporte y almacenamiento. Consulta la tarifa vigente en la Agencia Nacional de Hidrocarburos.</p></details>
@@ -91,14 +177,19 @@
 <a class="texto" href="#contacto" data-sector="Combustibles">Consultar sobre combustibles ↗</a></div>
 </section>
 <aside>Fuente de cifras y precios · Nota sectorial Wildisol, diciembre de 2026. Valores de referencia sin actualización en tiempo real.</aside>
-<section id="contacto" class="bloque">
-<div><div class="tag">Contacto</div><h2>Hablemos de<br><em>tu proyecto.</em></h2><p>Prepara tu consulta y completa el destinatario en tu aplicación de correo.</p></div>
+<section id="contacto" class="bloque" aria-labelledby="titulo-contacto">
+<div><div class="tag">Contacto</div><h2 id="titulo-contacto">Hablemos de<br><em>tu proyecto.</em></h2><p>Prepara tu consulta y completa el destinatario en tu aplicación de correo.</p></div>
 <form>
 <label>Nombre o empresa<input required name="nombre" autocomplete="name"></label>
-<label>Sector<select name="sector"><option>Construcción</option><option>Ingeniería civil</option><option>Minería</option><option>Combustibles</option></select></label>
+<label>Sector o servicio<select name="sector"><optgroup label="Sectores"><option>Construcción</option><option>Ingeniería civil</option><option>Minería</option><option>Combustibles</option></optgroup><optgroup label="Servicios"><option>Prospección y exploración</option><option>Explotación y metalurgia</option><option>Comercialización y corretaje</option><option>Obras civiles y transporte</option><option>Gestión ambiental</option><option>Asesoría y trámites mineros</option><option>Maquinaria, equipos e insumos</option></optgroup></select></label>
 <label>Detalles de la solicitud<textarea name="mensaje" required placeholder="Cuéntanos qué necesitas y en qué localidad"></textarea></label>
-<button class="cta">Preparar correo <svg aria-hidden="true"><use href="#flecha"/></svg></button>
+<button class="cta" type="submit">Preparar correo <svg aria-hidden="true"><use href="#flecha"/></svg></button>
 </form></section>
+<figure class="reflexion">
+<div class="logo-completo" role="img" aria-label="Wildisol S.R.L."></div>
+<div><blockquote>Muchos pueden tener más cosas que tú, pero tú tienes a Dios y él es el proveedor de todas las cosas.</blockquote>
+<p>Reflexión inspirada en Filipenses 4:19</p></div>
+</figure>
 </main>
 <footer>Wildisol · Bolivia <a href="#inicio">Volver arriba ↑</a></footer>
 <script src="sitio.js"></script>

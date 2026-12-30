@@ -310,3 +310,69 @@ form.addEventListener('submit', event => {
   location.href = document.querySelector('#correo').href + '?subject=' + encodeURIComponent('Consulta sobre ' + sector)
     + '&body=' + encodeURIComponent(nombre + '\n' + sector + '\n' + mensaje);
 });
+
+// Los nueve fondos del cliente ya incluyen su propia firma.
+function iniciarPortada() {
+  const panel = document.querySelector('.paisaje');
+  const original = panel.querySelector('.fondo');
+  const firma = panel.querySelector('.firma');
+  const controles = document.querySelector('.carrusel');
+  const [anterior, siguiente, pausa] = controles.querySelectorAll('button');
+  const fondos = [original, ...[4,2,5,7,3,6,1,8,9].map(numero => {
+    const foto = new Image();
+    foto.className = 'fondo';
+    foto.alt = '';
+    foto.dataset.src = 'assets/images/portada-' + numero + '.jpeg';
+    return foto;
+  })];
+  let actual = 0, automatico = !motion.matches, visible = true, ocupado = false, timer;
+  function programar() {
+    clearTimeout(timer);
+    if (automatico && visible && !document.hidden && !ocupado)
+      timer = setTimeout(() => cambiar(1), 7000);
+  }
+  function reproducir(valor) {
+    automatico = valor;
+    pausa.classList.toggle('detenido', !valor);
+    pausa.textContent = valor ? 'Ⅱ' : '▶';
+    pausa.setAttribute('aria-label', valor ? 'Pausar fondos' : 'Reproducir fondos');
+    programar();
+  }
+  async function cambiar(paso) {
+    if (ocupado) return;
+    ocupado = true;
+    const destino = (actual + paso + fondos.length) % fondos.length;
+    const foto = fondos[destino];
+    try {
+      if (!foto.src) foto.src = foto.dataset.src;
+      await foto.decode();
+      panel.insertBefore(foto, firma);
+      firma.hidden = destino !== 0;
+      if (!motion.matches && foto.animate) {
+        await foto.animate([{opacity:0},{opacity:1}], {duration:800}).finished;
+      }
+      fondos[actual].remove();
+      actual = destino;
+    } catch {
+      foto.remove();
+      firma.hidden = actual !== 0;
+      reproducir(false);
+    } finally {
+      ocupado = false;
+      programar();
+    }
+  }
+  anterior.onclick = () => { reproducir(false); cambiar(-1); };
+  siguiente.onclick = () => { reproducir(false); cambiar(1); };
+  pausa.onclick = () => reproducir(!automatico);
+  motion.addEventListener('change', () => reproducir(!motion.matches));
+  document.addEventListener('visibilitychange', programar);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      programar();
+    }).observe(panel);
+  }
+  reproducir(automatico);
+}
+iniciarPortada();
